@@ -1,0 +1,4 @@
+Contact: mailto:support@ghostel.app
+Expires: 2027-06-26T00:00:00Z
+Preferred-Languages: en, pl
+Canonical: https://ghostel.app/.well-known/security.txt

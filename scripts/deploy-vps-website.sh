@@ -12,7 +12,7 @@ cd "${APP_ROOT}"
 git pull --ff-only origin "${BRANCH}"
 
 cd "${APP_ROOT}/backend"
-python3 -m py_compile server.py auth_utils.py ghostel_client.py
+python3 -m py_compile server.py auth_utils.py ghostel_client.py safe_csv.py
 sudo -n systemctl restart "${WEB_API_SERVICE}"
 sudo -n systemctl is-active "${WEB_API_SERVICE}"
 

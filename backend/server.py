@@ -9,7 +9,7 @@ import os
 import uuid
 import logging
 import io
-import csv
+from safe_csv import SpreadsheetSafeWriter
 import httpx
 import hashlib
 import re
@@ -243,12 +243,8 @@ class ErrorLogIn(BaseModel):
 
 # ----- helpers -----
 def _client_ip(request: Request) -> str:
-    peer = request.client.host if request.client else ""
-    if peer in {"127.0.0.1", "::1"}:
-        forwarded = request.headers.get("x-forwarded-for", "")
-        if forwarded:
-            return forwarded.split(",", 1)[0].strip()
-    return peer or "unknown"
+    # Trust the ASGI peer resolved by Uvicorn, not raw request headers.
+    return (request.client.host if request.client else None) or "unknown"
 
 
 async def _enforce_rate_limit(
@@ -2203,7 +2199,7 @@ async def list_error_logs(
 async def export_csv(kind: str, request: Request):
     await require_admin(request, db)
     output = io.StringIO()
-    writer = csv.writer(output)
+    writer = SpreadsheetSafeWriter(output)
     if kind == "users":
         writer.writerow(["id", "name", "email", "role", "status", "created_at", "last_active"])
         users = None

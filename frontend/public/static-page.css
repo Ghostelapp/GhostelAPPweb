@@ -1,0 +1,7 @@
+/* Only the static pre-JavaScript page; the React application replaces this node. */
+[data-static-page] { box-sizing: border-box; max-width: 760px; min-height: 65vh; margin: 0 auto; padding: 64px 24px; color: #f4f4f5; font: 16px/1.65 system-ui, sans-serif; }
+[data-static-page] h1 { margin: 12px 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }
+[data-static-page] h2 { margin-top: 32px; font-size: 1.5rem; }
+[data-static-page] p, [data-static-page] li { color: #a1a1aa; }
+[data-static-page] a { color: #67e8f9; text-decoration: underline; }
+[data-static-page] nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; }
