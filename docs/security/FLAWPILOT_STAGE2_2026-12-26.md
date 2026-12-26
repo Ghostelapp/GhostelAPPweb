@@ -34,3 +34,17 @@ independent and does not deploy. The scan covers `ghostel.app`, not a full pente
   up Nginx and systemd configuration, test login/password reset and all admin CSV
   exports, verify current release metadata, and repeat FlawPilot after approval.
 - No changes to real DNS, OVH, VPS, mobile app, WebRTC, E2EE, WS, PushKit or CallKit.
+
+## Handoff validation on the owner's Mac/VPS
+
+The production CRA build and all seven frontend tests passed locally after
+handoff. Four offline backend checks and the separate eleven browser-session
+checks passed in an isolated Python environment on the VPS. Real Nginx header
+tests for the shared snippet passed on loopback HTTP/HTTPS, including errors
+and immutable assets. This is staging validation, not a production deployment.
+
+The owner selected `adminghostel@proton.me` as the monitored security contact;
+security.txt now uses that address. The support address in ordinary product
+pages remains a separate contact. The new security/infrastructure-only
+FlawPilot baseline is https://flawpilot.com/report/T7HPZW (26 December).
+Scan scores do not establish native-call or MLS production readiness.
