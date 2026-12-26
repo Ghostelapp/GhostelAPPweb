@@ -1,11 +1,12 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
+import { ResetPassword, ChangePassword } from "@/pages/PasswordPages";
 import ForgotPassword from "@/pages/ForgotPassword";
 import Account from "@/pages/Account";
 import Privacy from "@/pages/Privacy";
@@ -113,16 +114,20 @@ function AdminGuard({ children }) {
   return children;
 }
 
+function OptionalWidgets() {
+  const { pathname } = useLocation();
+  if (pathname === '/reset-password') return null;
+  return <><WebsiteAnalytics /><FloatingSupport /><PrivacyConsent /></>;
+}
+
 function App() {
   return (
     <div className="App dark">
       <LanguageProvider>
         <AuthProvider>
           <BrowserRouter>
-            <WebsiteAnalytics />
-            <FloatingSupport />
+            <OptionalWidgets />
             <ScrollToTop />
-            <PrivacyConsent />
             <Toaster
               position="top-right"
               theme="dark"
@@ -148,6 +153,8 @@ function App() {
               <Route path="/login" element={<Page meta={seo.noindex}><Login /></Page>} />
               <Route path="/register" element={<Page meta={seo.noindex}><Register /></Page>} />
               <Route path="/forgot-password" element={<Page meta={seo.noindex}><ForgotPassword /></Page>} />
+              <Route path="/reset-password" element={<Page meta={seo.noindex}><ResetPassword /></Page>} />
+              <Route path="/change-password" element={<Page meta={seo.noindex}><ChangePassword /></Page>} />
               <Route path="/account" element={<Page meta={seo.noindex}><Account /></Page>} />
               <Route
                 path="/admin"

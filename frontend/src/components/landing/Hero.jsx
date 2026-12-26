@@ -93,14 +93,8 @@ export default function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <Button
-              data-testid="hero-cta-download"
-              size="lg"
-              disabled
-              className="rounded-md px-8 h-12 text-sm bg-white/[0.04] text-zinc-500 border border-white/10"
-            >
-              {copy.primary}
-              <ArrowRight className="w-4 h-4 ml-2" />
+            <Button asChild data-testid="hero-cta-download" size="lg" className="rounded-md px-8 h-12 text-sm btn-cyan">
+              <a href="#download">{lang === "pl" ? "iPhone — beta TestFlight" : "iPhone — TestFlight beta"}<ArrowRight className="w-4 h-4 ml-2" /></a>
             </Button>
             <Button
               asChild

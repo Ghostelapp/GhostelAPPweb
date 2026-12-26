@@ -1,8 +1,28 @@
 """Client for upstream ghostel.app API."""
 import os
 import time
+import base64
+import hashlib
+from contextvars import ContextVar
+from cryptography.fernet import Fernet
 import httpx
 from typing import Optional
+
+request_upstream_token = ContextVar("ghostel_upstream_token", default=None)
+
+
+def _session_cipher():
+    # Domain-separated key from the existing random website signing secret.
+    material = ("ghostel-panel-upstream-session-v1\0" + os.environ["JWT_SECRET"]).encode()
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(material).digest()))
+
+
+def encrypt_upstream_session(token: str) -> str:
+    return _session_cipher().encrypt(token.encode()).decode()
+
+
+def decrypt_upstream_session(value: str) -> str:
+    return _session_cipher().decrypt(value.encode(), ttl=7 * 86400).decode()
 
 
 class GhostelClient:
@@ -16,7 +36,7 @@ class GhostelClient:
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.base and self.email and self.password)
+        return bool(self.base and (request_upstream_token.get() or (self.email and self.password)))
 
     @property
     def has_public_api(self) -> bool:
@@ -43,12 +63,13 @@ class GhostelClient:
         return self._token
 
     async def _request(self, method: str, path: str, **kw) -> httpx.Response:
-        token = await self._ensure_token()
+        delegated = request_upstream_token.get()
+        token = delegated or await self._ensure_token()
         headers = kw.pop("headers", {})
         headers["Authorization"] = f"Bearer {token}"
         url = f"{self.base}{path}"
         r = await self._client.request(method, url, headers=headers, **kw)
-        if r.status_code == 401:
+        if r.status_code == 401 and not delegated:
             # token expired, re-login once
             await self._login()
             headers["Authorization"] = f"Bearer {self._token}"
@@ -62,6 +83,19 @@ class GhostelClient:
         r = await self._client.post(f"{self.base}/auth/login", json=payload)
         r.raise_for_status()
         return r.json()
+
+    async def change_password(self, token: str, payload: dict) -> dict:
+        headers = {"Authorization": "Bearer " + token}
+        try:
+            response = await self._client.post(f"{self.base}/auth/change-password", headers=headers, json=payload)
+            response.raise_for_status()
+            return response.json()
+        finally:
+            # Never keep a reauthentication session created only for this action.
+            try:
+                await self._client.post(f"{self.base}/auth/logout", headers=headers)
+            except httpx.RequestError:
+                pass
 
     async def public_register(
         self,

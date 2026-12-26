@@ -4,6 +4,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Check, Download, Globe2, MonitorDown, Smartphone } from "lucide-react";
 import { useLatestRelease } from "@/hooks/useLatestRelease";
 import { cn } from "@/lib/utils";
+import { GHOSTEL_TESTFLIGHT_URL, GHOSTEL_TESTFLIGHT_READY } from "@/lib/constants";
 
 export default function Pricing() {
   const { t, lang } = useLang();
@@ -41,6 +42,13 @@ export default function Pricing() {
     },
   };
   const localCopy = pricingCopy[lang] || pricingCopy.en;
+  const betaCopy = {
+    pl: { label: "Beta TestFlight", ready: "Dołącz do bety iOS", pending: "Sprawdź betę w TestFlight", features: ["Instalacja przez Apple TestFlight", "To samo konto i kontakty", "Szyfrowane wiadomości i połączenia", "Dostęp po zatwierdzeniu przez Apple"], note: "Android jest dostępny jako APK w wersji beta. Beta iOS będzie dostępna przez TestFlight po zatwierdzeniu przez Apple. W testach wystąpił sporadyczny problem z zestawieniem audio — w takim przypadku ponów połączenie." },
+    de: { label: "TestFlight-Beta", ready: "iOS-Beta beitreten", pending: "Beta in TestFlight ansehen", features: ["Installation über Apple TestFlight", "Dasselbe Konto und Kontakte", "Verschlüsselte Nachrichten und Anrufe", "Zugang nach Freigabe durch Apple"], note: "Android ist als Beta-APK verfügbar. Die iOS-Beta folgt über TestFlight nach Apples Freigabe. Vereinzelt kann der Audioaufbau fehlschlagen; starte dann den Anruf erneut." },
+    en: { label: "TestFlight beta", ready: "Join the iOS beta", pending: "Check the TestFlight beta", features: ["Install with Apple TestFlight", "The same account and contacts", "Encrypted messages and calls", "Available after Apple approval"], note: "Android is available as a beta APK. The iOS beta will be available through TestFlight after Apple approval. Audio setup occasionally failed in testing; retry the call if this occurs." },
+    es: { label: "Beta TestFlight", ready: "Unirse a la beta iOS", pending: "Ver beta en TestFlight", features: ["Instalación con Apple TestFlight", "La misma cuenta y contactos", "Mensajes y llamadas cifrados", "Disponible tras la aprobación de Apple"], note: "Android está disponible como APK beta. La beta de iOS estará disponible en TestFlight tras la aprobación de Apple. Si una llamada no tiene audio, vuelve a intentarlo." },
+    fr: { label: "Bêta TestFlight", ready: "Rejoindre la bêta iOS", pending: "Voir la bêta TestFlight", features: ["Installation avec Apple TestFlight", "Le même compte et les contacts", "Messages et appels chiffrés", "Disponible après validation par Apple"], note: "Android est disponible en APK bêta. La bêta iOS sera disponible via TestFlight après validation par Apple. Si un appel n’a pas de son, réessayez." },
+  }[lang] || { label: "TestFlight beta", ready: "Join the iOS beta", pending: "Check the TestFlight beta", features: ["Install with Apple TestFlight"], note: "Android beta APK available. iOS awaits Apple approval." };
 
   const plans = [
     {
@@ -65,12 +73,12 @@ export default function Pricing() {
     },
     {
       name: "iOS",
-      label: localCopy.iosLabel,
-      cta: localCopy.iosCta,
-      features: localCopy.iosFeatures,
+      label: betaCopy.label,
+      cta: GHOSTEL_TESTFLIGHT_READY ? betaCopy.ready : betaCopy.pending,
+      features: betaCopy.features,
       popular: false,
       testid: "pricing-ios",
-      disabled: true,
+      href: GHOSTEL_TESTFLIGHT_URL,
       icon: Smartphone,
     },
     {
@@ -100,11 +108,7 @@ export default function Pricing() {
             {lang === "pl" ? "Korzystaj tak, jak Ci wygodnie" : lang === "de" ? "Nutze ghostel.app auf deine Art" : "Use ghostel.app your way"}
           </h2>
           <p className="text-base text-zinc-400">
-            {lang === "pl"
-              ? "Pobierz aplikację na Androida. Wersje iOS, Web i Windows są obecnie w przygotowaniu."
-              : lang === "de"
-              ? "Lade die Android-App herunter. Die iOS-, Web- und Windows-Versionen befinden sich derzeit in Vorbereitung."
-              : "Download the Android app. iOS, Web and Windows versions are currently in preparation."}
+            {betaCopy.note}
           </p>
         </div>
 

@@ -2,10 +2,10 @@
 // verified APK can go live before GitHub finishes publishing its release asset.
 export const GHOSTEL_APK_URL =
   process.env.REACT_APP_GHOSTEL_APK_URL ||
-  "https://api.ghostel.app/app-release.apk?v=1.4.56-b63";
+  "https://api.ghostel.app/downloads/Ghostel-Android-1.4.56-beta.64.apk";
 
 export const GHOSTEL_ANDROID_VERSION = "1.4.56";
-export const GHOSTEL_ANDROID_BUILD = "63";
+export const GHOSTEL_ANDROID_BUILD = "64";
 
 export const GHOSTEL_WEB_APP_URL =
   process.env.REACT_APP_GHOSTEL_WEB_APP_URL || "https://app.ghostel.app";
@@ -31,3 +31,7 @@ export const GHOSTEL_DESKTOP_ASSET_NAME = "Ghostel-Desktop-Windows-Setup.exe";
 // continue to use the stable direct APK URL above.
 export const GHOSTEL_APP_URL =
   process.env.REACT_APP_GHOSTEL_APP_URL || GHOSTEL_APK_URL;
+
+// Enable only after Apple has made an external build available to this group.
+export const GHOSTEL_TESTFLIGHT_URL = "https://testflight.apple.com/join/EWqn7svt";
+export const GHOSTEL_TESTFLIGHT_READY = process.env.REACT_APP_TESTFLIGHT_READY === "true";
