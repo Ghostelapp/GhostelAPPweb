@@ -48,3 +48,28 @@ security.txt now uses that address. The support address in ordinary product
 pages remains a separate contact. The new security/infrastructure-only
 FlawPilot baseline is https://flawpilot.com/report/T7HPZW (26 December).
 Scan scores do not establish native-call or MLS production readiness.
+
+## Actual loopback Nginx routing validation
+
+A local, isolated Debian Nginx 1.26.3 binary obtained from the signed Debian
+package archive was used with a synthetic TLS certificate and the real build
+postprocessor. The routing test covers all eight public pages, four private/
+unknown routes, canonical slash redirects preserving query strings, static
+assets (including 404), legacy static tester directories, and the canonical
+security.txt with the confirmed contact. The absent security.txt case returns
+404, never the SPA fallback. The website-only CSP Report-Only and shared core
+headers were checked on success, error and redirects. No VPS config modified.
+
+Run in a checkout of this repository, with the corresponding core PR checked
+out separately:
+
+```bash
+REQUIRE_NGINX=1 GHOSTEL_CORE_DEPLOY_DIR=../app-Gostel/frontend/deploy \
+  node --test frontend/tests/nginx-routes.test.mjs
+```
+
+Set `NGINX` if the binary is not in PATH. Without `GHOSTEL_CORE_DEPLOY_DIR`,
+CI checks only the website routing and its own Report-Only header, not the
+separate core include; do not treat that run as a combined release gate.
+The full production VPS TLS configuration, browser media and physical devices
+remain unverified.

@@ -17,7 +17,8 @@ jobs:
         with:
           node-version: '24'
       - run: python -m unittest discover -s backend/tests -p 'test_security_offline_unit.py' -v
-      - run: node --test frontend/tests/*.mjs
+      - run: sudo apt-get update && sudo apt-get install -y nginx
+      - run: REQUIRE_NGINX=1 node --test frontend/tests/*.mjs
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
