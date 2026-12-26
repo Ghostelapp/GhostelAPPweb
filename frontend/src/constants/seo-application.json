@@ -1,0 +1,10 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ghostel.app",
+  "url": "https://ghostel.app/",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Android, iOS",
+  "description": "Private encrypted conversations, voice calls, push notifications and secure contact management in one app.",
+  "image": "https://ghostel.app/ghostel-logo.png"
+}

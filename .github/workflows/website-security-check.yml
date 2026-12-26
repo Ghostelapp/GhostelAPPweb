@@ -1,0 +1,35 @@
+name: Website security and static pages
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -s backend/tests -p 'test_security_offline_unit.py' -v
+      - run: sudo apt-get update && sudo apt-get install -y nginx
+      - run: REQUIRE_NGINX=1 node --test frontend/tests/*.mjs
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack yarn install --frozen-lockfile --ignore-scripts --non-interactive
+      - run: corepack yarn build
+      - run: test -s build/index.html && test -s build/spa.html && test -s build/.well-known/security.txt && grep -q 'data-static-page' build/index.html

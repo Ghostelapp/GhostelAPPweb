@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import appSchema from "@/constants/seo-application.json";
 
 const SITE_URL = "https://ghostel.app";
 const DEFAULT_IMAGE = `${SITE_URL}/ghostel-logo.png`;
@@ -33,7 +34,19 @@ export default function Seo({
   useEffect(() => {
     const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
     document.title = title;
-    setCanonical(canonicalUrl);
+    const indexable = !robots.includes("noindex");
+    if (indexable) setCanonical(canonicalUrl);
+    else document.head.querySelector('link[rel="canonical"]')?.remove();
+    const existingSchema = document.getElementById("ghostel-app-schema");
+    if (indexable && path === "/") {
+      if (!existingSchema) {
+        const schema = document.createElement("script");
+        schema.id = "ghostel-app-schema";
+        schema.type = "application/ld+json";
+        schema.textContent = JSON.stringify(appSchema);
+        document.head.appendChild(schema);
+      }
+    } else existingSchema?.remove();
     setMeta("name", "description", description);
     setMeta("name", "robots", robots);
     setMeta("property", "og:title", title);

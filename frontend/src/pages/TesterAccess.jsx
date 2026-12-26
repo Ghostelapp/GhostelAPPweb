@@ -720,7 +720,9 @@ export default function TesterAccess() {
               <img
                 src="/tester-android-steps.svg"
                 alt={t.androidAlt}
-                className="w-full rounded-2xl border border-white/10"
+                width={1600}
+                height={900}
+                className="w-full h-auto rounded-2xl border border-white/10"
                 loading="lazy"
               />
             </section>
@@ -733,7 +735,9 @@ export default function TesterAccess() {
               <img
                 src="/tester-ios-steps.svg"
                 alt={t.iosAlt}
-                className="w-full rounded-2xl border border-white/10"
+                width={1600}
+                height={900}
+                className="w-full h-auto rounded-2xl border border-white/10"
                 loading="lazy"
               />
             </section>
