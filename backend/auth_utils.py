@@ -8,7 +8,7 @@ import jwt
 import bcrypt
 from datetime import datetime, timezone, timedelta
 from fastapi import HTTPException, Request
-from ghostel_client import request_upstream_token, decrypt_upstream_session
+from web_sessions import validate_web_session
 
 JWT_ALGORITHM = "HS256"
 
@@ -29,7 +29,7 @@ def verify_password(plain: str, hashed: str) -> bool:
         return False
 
 
-def create_access_token(user_id: str, email: str, role: str, auth_version: int = 0) -> str:
+def create_access_token(user_id: str, email: str, role: str, auth_version: int = 0, session_id: str | None = None) -> str:
     lifetime_minutes = max(5, int(os.environ.get("ACCESS_TOKEN_MINUTES", "60")))
     payload = {
         "sub": user_id,
@@ -40,10 +40,12 @@ def create_access_token(user_id: str, email: str, role: str, auth_version: int =
         "type": "access",
         "jti": str(uuid.uuid4()),
     }
+    if session_id:
+        payload["sid"] = session_id
     return jwt.encode(payload, get_jwt_secret(), algorithm=JWT_ALGORITHM)
 
 
-def create_refresh_token(user_id: str, auth_version: int = 0) -> str:
+def create_refresh_token(user_id: str, auth_version: int = 0, session_id: str | None = None) -> str:
     payload = {
         "sub": user_id,
         "auth_version": auth_version,
@@ -51,6 +53,8 @@ def create_refresh_token(user_id: str, auth_version: int = 0) -> str:
         "type": "refresh",
         "jti": str(uuid.uuid4()),
     }
+    if session_id:
+        payload["sid"] = session_id
     return jwt.encode(payload, get_jwt_secret(), algorithm=JWT_ALGORITHM)
 
 
@@ -85,11 +89,7 @@ async def get_current_user(request: Request, db):
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
     await validate_credential_version(db, user, payload)
-    if user.get("role") == "admin" and user.get("upstream_session_enc"):
-        try:
-            request_upstream_token.set(decrypt_upstream_session(user["upstream_session_enc"]))
-        except Exception:
-            raise HTTPException(401, detail="Sign in again to renew the administrator session")
+    await validate_web_session(db, user, payload)
     user.pop("upstream_session_enc", None)
     user.pop("_id", None)
     user.pop("password_hash", None)

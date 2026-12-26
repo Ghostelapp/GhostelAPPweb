@@ -7,6 +7,7 @@ from contextvars import ContextVar
 from cryptography.fernet import Fernet
 import httpx
 from typing import Optional
+from fastapi import HTTPException
 
 request_upstream_token = ContextVar("ghostel_upstream_token", default=None)
 
@@ -83,6 +84,23 @@ class GhostelClient:
         r = await self._client.post(f"{self.base}/auth/login", json=payload)
         r.raise_for_status()
         return r.json()
+
+    async def session_user(self, token: str) -> dict:
+        try:
+            response = await self._client.get(f"{self.base}/auth/me",
+                headers={"Authorization": "Bearer " + token}, timeout=3.0)
+            if response.status_code in (401, 403, 404):
+                raise HTTPException(401, detail="Account session revoked. Sign in again.")
+            response.raise_for_status()
+            return response.json()
+        except HTTPException:
+            raise
+        except (httpx.HTTPError, ValueError):
+            raise HTTPException(503, detail="Account security is temporarily unavailable")
+
+    async def logout_session(self, token: str) -> None:
+        await self._client.post(f"{self.base}/auth/logout",
+            headers={"Authorization": "Bearer " + token}, timeout=3.0)
 
     async def change_password(self, token: str, payload: dict) -> dict:
         headers = {"Authorization": "Bearer " + token}

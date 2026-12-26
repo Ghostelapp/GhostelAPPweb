@@ -41,7 +41,7 @@ def website(monkeypatch, tmp_path):
     monkeypatch.setattr(httpx, 'AsyncClient', client_factory)
     base = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(base))
-    for name in ('auth_utils', 'ghostel_client', 'seed'):
+    for name in ('auth_utils', 'ghostel_client', 'web_sessions', 'seed'):
         sys.modules.pop(name, None)
     spec = importlib.util.spec_from_file_location('website_server', base / 'server.py')
     module = importlib.util.module_from_spec(spec)
@@ -50,6 +50,22 @@ def website(monkeypatch, tmp_path):
     module.auth_versions = versions
     module.ghostel_client.public_login = AsyncMock(return_value={'user':{'id':'user-a','email':'member@example.com','auth_version':0,'role':'user'},'access_token':'temporary-reauth-token'})
     module.ghostel_client.change_password = AsyncMock(return_value={'changed':True,'reauthenticate':True})
+    module.api_sessions = {'temporary-reauth-token':'user-a', 'fresh-admin-session-from-core':'user-a',
+                           'core-session-admin-one':'admin-one', 'core-session-admin-two':'admin-two'}
+    module.revoked_api_sessions = set()
+    async def session_user(token):
+        if token in module.revoked_api_sessions or token not in module.api_sessions:
+            raise HTTPException(401, detail='Account session revoked')
+        user_id = module.api_sessions[token]
+        row = await module.db.users.find_one({'id':user_id})
+        if not row:
+            raise HTTPException(401, detail='Account unavailable')
+        return {'id':user_id, 'role':row.get('role','user'), 'auth_version':module.auth_versions.get(user_id,0)}
+    module.ghostel_client.session_user = AsyncMock(side_effect=session_user)
+    async def logout_session(token):
+        module.revoked_api_sessions.add(token)
+    module.ghostel_client.logout_session = AsyncMock(side_effect=logout_session)
+
     return module
 
 
@@ -105,7 +121,9 @@ async def test_authoritative_version_missing_or_unavailable_fails_closed(website
 async def test_reauthentication_cannot_change_another_account(website):
     await website.db.users.insert_one({'id':'user-a','email':'member@example.com'})
     website.auth_versions['user-a'] = 0
-    token = website.create_access_token('user-a','member@example.com','user')
+    from web_sessions import create_web_session
+    sid = await create_web_session(website.db, {'id':'user-a'}, 'temporary-reauth-token')
+    token = website.create_access_token('user-a','member@example.com','user',session_id=sid)
     website.ghostel_client.public_login.return_value = {'user':{'id':'another-user'},'access_token':'another-account'}
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=website.app), base_url='https://test') as client:
         response = await client.post('/api/auth/change-password',headers={'Authorization':'Bearer '+token},json={'current_password':'OldPassword1!','new_password':'NewPassword2!'})
@@ -125,7 +143,9 @@ async def test_admin_operations_use_own_encrypted_session_after_new_password_log
         assert response.status_code == 200 and 'upstream_session' not in response.text
         row = await website.db.users.find_one({'id':'user-a'})
         assert 'fresh-admin-session-from-core' not in str(row)
-        assert decrypt_upstream_session(row['upstream_session_enc']) == 'fresh-admin-session-from-core'
+        assert 'upstream_session_enc' not in row
+        session = await website.db.auth_sessions.find_one({'user_id':'user-a'})
+        assert decrypt_upstream_session(session['upstream_session_enc']) == 'fresh-admin-session-from-core'
         website.ghostel_client._login = AsyncMock(side_effect=RuntimeError('stale bootstrap password must not be used'))
         seen = []
         async def handler(request):
@@ -167,8 +187,7 @@ async def test_concurrent_admin_requests_keep_separate_upstream_identities(websi
     from ghostel_client import encrypt_upstream_session, request_upstream_token
     for account_id in ['admin-one','admin-two']:
         website.auth_versions[account_id] = 0
-        await website.db.users.insert_one({'id':account_id,'email':account_id+'@example.com','name':account_id,'role':'admin',
-            'upstream_session_enc':encrypt_upstream_session('core-session-'+account_id)})
+        await website.db.users.insert_one({'id':account_id,'email':account_id+'@example.com','name':account_id,'role':'admin'})
     async def handler(request):
         await asyncio.sleep(0)
         return httpx.Response(200,json={'test_identity':request.headers['Authorization']})
@@ -177,7 +196,9 @@ async def test_concurrent_admin_requests_keep_separate_upstream_identities(websi
     try:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=website.app),base_url='https://test') as client:
             async def read(account_id):
-                token = website.create_access_token(account_id,account_id+'@example.com','admin')
+                from web_sessions import create_web_session
+                sid = await create_web_session(website.db, {'id':account_id}, 'core-session-'+account_id)
+                token = website.create_access_token(account_id,account_id+'@example.com','admin',session_id=sid)
                 response = await client.get('/api/admin/notifications',headers={'Authorization':'Bearer '+token})
                 assert response.status_code == 200
                 assert response.json() == {'test_identity':'Bearer core-session-'+account_id}
@@ -186,3 +207,62 @@ async def test_concurrent_admin_requests_keep_separate_upstream_identities(websi
     finally:
         await website.ghostel_client._client.aclose()
         website.ghostel_client._client = original
+
+
+@pytest.mark.asyncio
+async def test_two_browsers_keep_separate_sessions_and_core_revocation_is_enforced(website):
+    website.auth_versions['user-a'] = 0
+    website.api_sessions.update({'browser-a':'user-a', 'browser-b':'user-a'})
+    transport = httpx.ASGITransport(app=website.app)
+    async with httpx.AsyncClient(transport=transport,base_url='https://test') as first, httpx.AsyncClient(transport=transport,base_url='https://test') as second:
+        website.ghostel_client.public_login.return_value = {'user':{'id':'user-a','email':'member@example.com','role':'admin'},'access_token':'browser-a'}
+        assert (await first.post('/api/auth/login',json={'email':'member@example.com','password':'SyntheticOnly1!'})).status_code == 200
+        website.ghostel_client.public_login.return_value['access_token'] = 'browser-b'
+        assert (await second.post('/api/auth/login',json={'email':'member@example.com','password':'SyntheticOnly1!'})).status_code == 200
+        website.revoked_api_sessions.add('browser-a')
+        assert (await first.get('/api/auth/me')).status_code == 401
+        assert (await first.post('/api/auth/refresh')).status_code == 401
+        assert (await second.get('/api/auth/me')).status_code == 200
+        assert (await second.post('/api/auth/refresh')).status_code == 200
+        assert await website.db.auth_sessions.count_documents({'user_id':'user-a'}) == 2
+        assert 'upstream_session_enc' not in await website.db.users.find_one({'id':'user-a'})
+
+
+@pytest.mark.asyncio
+async def test_logout_revokes_only_the_current_browser_and_its_upstream_token(website):
+    website.auth_versions['user-a'] = 0
+    website.api_sessions.update({'browser-a':'user-a','browser-b':'user-a'})
+    transport = httpx.ASGITransport(app=website.app)
+    async with httpx.AsyncClient(transport=transport,base_url='https://test') as first, httpx.AsyncClient(transport=transport,base_url='https://test') as second:
+        website.ghostel_client.public_login.return_value['access_token'] = 'browser-a'
+        await first.post('/api/auth/login',json={'email':'member@example.com','password':'SyntheticOnly1!'})
+        website.ghostel_client.public_login.return_value['access_token'] = 'browser-b'
+        await second.post('/api/auth/login',json={'email':'member@example.com','password':'SyntheticOnly1!'})
+        assert (await first.post('/api/auth/logout')).status_code == 200
+        website.ghostel_client.logout_session.assert_awaited_once_with('browser-a')
+        assert (await first.get('/api/auth/me')).status_code == 401
+        assert (await second.get('/api/auth/me')).status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_legacy_admin_cookie_cannot_inherit_account_shared_token(website):
+    from ghostel_client import encrypt_upstream_session
+    website.auth_versions['user-a'] = 0
+    await website.db.users.insert_one({'id':'user-a','name':'Admin','email':'member@example.com','role':'admin','upstream_session_enc':encrypt_upstream_session('temporary-reauth-token')})
+    token = website.create_access_token('user-a','member@example.com','admin')
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=website.app),base_url='https://test') as client:
+        assert (await client.get('/api/auth/me',headers={'Authorization':'Bearer '+token})).status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_wrong_current_password_is_a_form_error_and_does_not_revoke_session(website):
+    website.auth_versions['user-a'] = 0
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=website.app),base_url='https://test') as client:
+        await client.post('/api/auth/login',json={'email':'member@example.com','password':'SyntheticOnly1!'})
+        response = httpx.Response(401,json={'detail':'Current password is incorrect'},request=httpx.Request('POST','https://app-test/api/auth/login'))
+        website.ghostel_client.public_login.side_effect = httpx.HTTPStatusError('invalid current password',request=response.request,response=response)
+        changed = await client.post('/api/auth/change-password',json={'current_password':'wrong','new_password':'SyntheticOnly2!'})
+        assert changed.status_code == 400
+        assert (await client.get('/api/auth/me')).status_code == 200
+        assert (await client.post('/api/auth/refresh')).status_code == 200
+        website.ghostel_client.logout_session.assert_not_awaited()
