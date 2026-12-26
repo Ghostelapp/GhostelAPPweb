@@ -2,6 +2,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { CalendarDays, Download, ExternalLink, FileText, LogOut, Smartphone, Trash2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/context/AuthContext";
+import { passwordCopy } from "@/i18n/passwords";
 import { useLang } from "@/context/LanguageContext";
 import { GHOSTEL_APP_URL } from "@/lib/constants";
 import BrandLogo from "@/components/BrandLogo";
@@ -19,7 +20,7 @@ function formatDate(value) {
 }
 
 export default function Account() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { user, loading, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -114,6 +115,7 @@ export default function Account() {
           </div>
         </section>
 
+        <div className="mt-6"><Link className="inline-flex rounded-full border border-cyan-400/40 px-5 py-3 text-cyan-300 hover:bg-cyan-400/10" to="/change-password">{(passwordCopy[lang] || passwordCopy.en).change}</Link></div>
         <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
           <Link to="/privacy" className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-cyan-400/40 transition-colors">
             <FileText className="w-5 h-5 text-cyan-300" />

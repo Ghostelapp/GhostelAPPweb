@@ -32,13 +32,15 @@ from auth_utils import (
     verify_password,
     create_access_token,
     create_refresh_token,
+    validate_credential_version,
     decode_token,
     extract_token,
     get_current_user,
     require_admin,
 )
 from seed import seed_sample_data
-from ghostel_client import ghostel_client
+from ghostel_client import ghostel_client, request_upstream_token
+from web_sessions import create_web_session, validate_web_session, revoke_web_session
 
 # ----- DB setup -----
 mongo_url = os.environ["MONGO_URL"]
@@ -315,6 +317,7 @@ async def _revoke_token(raw_token: Optional[str]) -> None:
         payload = decode_token(token)
     except Exception:
         return
+    await revoke_web_session(db, payload)
     jti = payload.get("jti")
     expires_at = payload.get("exp")
     if not jti or not expires_at:
@@ -373,12 +376,14 @@ async def _mirror_app_user(app_user: dict) -> dict:
         "created_at": app_user.get("created_at") or (existing or {}).get("created_at") or now,
         "last_active": app_user.get("last_active") or app_user.get("last_seen") or now,
         "app_user_id": app_user.get("id"),
+        "auth_version": int(app_user.get("auth_version") or 0),
         "username": app_user.get("username", ""),
         "title": app_user.get("title", ""),
     }
+    unset_fields = {"password_hash": "", "upstream_session_enc": ""}
     await db.users.update_one(
         {"email": email},
-        {"$set": doc, "$unset": {"password_hash": ""}},
+        {"$set": doc, "$unset": unset_fields},
         upsert=True,
     )
     return doc
@@ -1092,6 +1097,7 @@ async def public_tester_leaderboard():
 # ----- Auth -----
 @api.post("/auth/register")
 async def register(payload: RegisterIn, response: Response, request: Request):
+    app_data = {}
     email = payload.email.lower().strip()
     await _enforce_rate_limit(
         "auth-register-ip", _client_ip(request), limit=10, window_seconds=60 * 60
@@ -1134,14 +1140,16 @@ async def register(payload: RegisterIn, response: Response, request: Request):
         }
         await db.users.insert_one(doc)
 
-    access = create_access_token(doc["id"], email, doc.get("role", "user"))
-    refresh = create_refresh_token(doc["id"])
+    sid = await create_web_session(db, doc, app_data.get("access_token"))
+    access = create_access_token(doc["id"], email, doc.get("role", "user"), int(doc.get("auth_version") or 0), sid)
+    refresh = create_refresh_token(doc["id"], int(doc.get("auth_version") or 0), sid)
     _set_cookies(response, access, refresh)
     return _public_user(doc)
 
 
 @api.post("/auth/login")
 async def login(payload: LoginIn, response: Response, request: Request):
+    app_data = {}
     email = payload.email.lower().strip()
     await _enforce_rate_limit(
         "auth-login-ip", _client_ip(request), limit=30, window_seconds=5 * 60
@@ -1175,11 +1183,46 @@ async def login(payload: LoginIn, response: Response, request: Request):
             raise HTTPException(status_code=401, detail="Nieprawidłowy email lub hasło")
     if user.get("status") == "blocked":
         raise HTTPException(status_code=403, detail="Konto zablokowane")
-    access = create_access_token(user["id"], email, user.get("role", "user"))
-    refresh = create_refresh_token(user["id"])
+    sid = await create_web_session(db, user, app_data.get("access_token"))
+    access = create_access_token(user["id"], email, user.get("role", "user"), int(user.get("auth_version") or 0), sid)
+    refresh = create_refresh_token(user["id"], int(user.get("auth_version") or 0), sid)
     _set_cookies(response, access, refresh)
     await db.users.update_one({"id": user["id"]}, {"$set": {"last_active": datetime.now(timezone.utc).isoformat()}})
     return _public_user(user)
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: str = Field(min_length=1, max_length=1024)
+    new_password: str = Field(min_length=8, max_length=128)
+    totp_code: Optional[str] = Field(default=None, pattern=r"^\d{6}$")
+
+
+@api.post("/auth/change-password")
+async def change_password(payload: ChangePasswordIn, request: Request, response: Response):
+    user = await get_current_user(request, db)
+    await _enforce_rate_limit("password-change", user["id"], limit=5, window_seconds=900)
+    if len(payload.new_password.encode("utf-8")) > 72:
+        raise HTTPException(400, detail="Password must fit within 72 UTF-8 bytes")
+    if not ghostel_client.has_public_api:
+        raise HTTPException(503, detail="Password change requires the account API")
+    try:
+        login_data = await ghostel_client.public_login(user["email"], payload.current_password, payload.totp_code)
+        if login_data.get("requires_2fa"):
+            return {"requires_2fa": True}
+        if login_data.get("user", {}).get("id") != user["id"]:
+            raise HTTPException(403, detail="Account mismatch")
+        result = await ghostel_client.change_password(login_data["access_token"], payload.model_dump())
+    except httpx.HTTPStatusError as error:
+        status = 400 if error.response.status_code == 401 else error.response.status_code
+        raise HTTPException(status, detail=_upstream_detail(error))
+    except httpx.RequestError:
+        raise HTTPException(503, detail="Account API unavailable. Please try again.")
+    if result.get("changed"):
+        await _revoke_token(extract_token(request))
+        await _revoke_token(request.cookies.get("refresh_token"))
+        response.delete_cookie("access_token", path="/")
+        response.delete_cookie("refresh_token", path="/")
+    return result
 
 
 @api.post("/auth/refresh")
@@ -1203,7 +1246,9 @@ async def refresh_session(response: Response, request: Request):
     if not user or user.get("status") == "blocked":
         raise HTTPException(status_code=401, detail="Account unavailable")
 
-    access = create_access_token(user["id"], user.get("email", ""), user.get("role", "user"))
+    await validate_credential_version(db, user, payload)
+    await validate_web_session(db, user, payload)
+    access = create_access_token(user["id"], user.get("email", ""), user.get("role", "user"), int(payload.get("auth_version") or 0), payload.get("sid"))
     _set_access_cookie(response, access)
     return {"ok": True, "user": _public_user(user)}
 
@@ -2317,11 +2362,24 @@ async def security_headers(request: Request, call_next):
     return response
 
 
+@app.middleware("http")
+async def upstream_identity_context(request: Request, call_next):
+    context = request_upstream_token.set(None)
+    try:
+        return await call_next(request)
+    finally:
+        request_upstream_token.reset(context)
+
+
 # ----- Startup -----
 @app.on_event("startup")
 async def on_startup():
     await db.users.create_index("email", unique=True)
     await db.users.create_index("id", unique=True)
+    await db.auth_sessions.create_index("id", unique=True)
+    await db.auth_sessions.create_index("expires_at", expireAfterSeconds=0)
+    await db.auth_sessions.create_index("user_id")
+    await db.users.update_many({"upstream_session_enc": {"$exists": True}}, {"$unset": {"upstream_session_enc": ""}})
     await db.groups.create_index("id", unique=True)
     await db.messages.create_index("created_at")
     await db.website_sessions.create_index("session_id", unique=True)
@@ -2382,7 +2440,7 @@ async def on_startup():
             "last_active": datetime.now(timezone.utc).isoformat(),
         })
         logger.info(f"Seeded admin {admin_email}")
-    elif not verify_password(admin_password, existing["password_hash"]):
+    elif not ghostel_client.has_public_api and not verify_password(admin_password, existing.get("password_hash", "")):
         await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_password(admin_password)}})
 
     if os.environ.get("SEED_SAMPLE_DATA", "").lower() in {"1", "true", "yes"}:
