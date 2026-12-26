@@ -54,7 +54,7 @@ test('postbuild supports minified CRA tags and keeps hashed bundles', async () =
     assert.match(fallback,/noindex, nofollow/);
     assert.match(testers,/https:\/\/ghostel.app\/testers/);
     const disclosure = await readFile(join(root,'.well-known/security.txt'),'utf8');
-    assert.match(disclosure,/Contact: mailto:support@ghostel.app/);
+    assert.match(disclosure,/Contact: mailto:adminghostel@proton\.me/);
     assert.match(disclosure,/Canonical: https:\/\/ghostel.app\/\.well-known\/security.txt/);
   } finally { await rm(root,{recursive:true,force:true}); }
 });
