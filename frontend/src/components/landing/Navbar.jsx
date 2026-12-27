@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import product from "@/content/product.json";
 import { useLang } from "@/context/LanguageContext";
 import { useAuth } from "@/context/AuthContext";
 import { Download, Menu, X, ShieldCheck } from "lucide-react";
@@ -10,7 +11,7 @@ import BrandMark from "@/components/BrandMark";
 import { useLatestRelease } from "@/hooks/useLatestRelease";
 
 export default function Navbar() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { user, logout } = useAuth();
   const { version, apkUrl } = useLatestRelease();
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export default function Navbar() {
   const primaryLinks = [
     { section: "features", label: t("nav.features") },
     { section: "why", label: t("nav.why") },
-    { section: "comparison", label: t("nav.comparison") },
+    { section: "comparison", label: (product[lang] || product.en).availabilityLabel },
     { href: "/testers", label: t("nav.testers") },
     { section: "download", label: t("nav.download") },
     { section: "faq", label: t("nav.faq") },

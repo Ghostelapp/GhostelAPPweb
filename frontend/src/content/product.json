@@ -1,0 +1,417 @@
+{
+  "pl": {
+    "summary": "ghostel.app to komunikator beta: rozmowy prywatne i grupowe, zdjęcia, pliki, wiadomości głosowe, połączenia oraz kontrola konta.",
+    "subtitle": "Pisz do kontaktów, udostępniaj zdjęcia i pliki, nagrywaj wiadomości głosowe i dzwoń. W profilu zarządzasz zabezpieczeniami i swoimi danymi.",
+    "featuresTitle": "Co możesz zrobić w ghostel.app",
+    "featuresNote": "Funkcje obecnej bety. Dostępność powiadomień i połączeń zależy od platformy, uprawnień systemowych i internetu.",
+    "features": [
+      [
+        "Rozmowy i kontakty",
+        "Rozmowy 1:1, grupy, zaproszenia po nazwie użytkownika i reakcje na wiadomości."
+      ],
+      [
+        "Zdjęcia i pliki",
+        "Wysyłaj zdjęcia i dokumenty jako załączniki w rozmowie."
+      ],
+      [
+        "Wiadomości głosowe",
+        "Nagraj i wyślij wiadomość audio z poziomu czatu."
+      ],
+      [
+        "Połączenia głosowe",
+        "Dzwoń przez internet, odbieraj i odrzucaj połączenia oraz przeglądaj historię."
+      ],
+      [
+        "Powiadomienia",
+        "Alerty wiadomości i połączeń; ekran odbierania zależy od ustawień i ograniczeń systemu."
+      ],
+      [
+        "Ochrona konta",
+        "Włącz 2FA, zmień lub odzyskaj hasło, zarządzaj urządzeniami powiadomień i ustaw lokalną blokadę PIN."
+      ],
+      [
+        "Prywatność i profil",
+        "Ustaw awatar i status, wybierz język, blokuj użytkowników i zarządzaj prywatnością."
+      ],
+      [
+        "Eksport i usunięcie konta",
+        "Pobierz dane lub usuń konto w profilu. Eksport nie jest kopią zapasową prywatnych kluczy."
+      ]
+    ],
+    "securityTitle": "Jak chronione są rozmowy",
+    "security": [
+      [
+        "Szyfrowanie na urządzeniu",
+        "Treść wiadomości i załączniki są szyfrowane po stronie klienta. Porównuj odciski kluczy kontaktów; nowy klucz wymaga świadomego zatwierdzenia."
+      ],
+      [
+        "Połączenia i blokada",
+        "Sygnalizacja połączeń jest szyfrowana między klientami, a dźwięk chroni WebRTC DTLS-SRTP. 2FA chroni logowanie, a PIN blokuje lokalny dostęp do aplikacji."
+      ],
+      [
+        "Zakres prywatności",
+        "Serwer przetwarza dane konta, kontakty, skład rozmów, tokeny push i metadane dostarczania. Historia i klucze nie są automatycznie przenoszone na nowe urządzenie."
+      ]
+    ],
+    "securityNote": "To wersja beta, bez deklaracji niezależnego audytu lub certyfikacji. Migracja MLS jest testowana na stagingu i nie została jeszcze włączona globalnie w produkcji.",
+    "availabilityTitle": "Wersje i dostępność",
+    "availabilityNote": "Przed instalacją sprawdź program testów i informacje o wydaniu. TestFlight wymaga aktywnej grupy testowej i zatwierdzenia przez Apple.",
+    "availability": [
+      [
+        "Android",
+        "Beta APK do pobrania"
+      ],
+      [
+        "iPhone / iOS",
+        "Beta TestFlight — zgodnie z dostępnością programu"
+      ],
+      [
+        "Przeglądarka",
+        "W rozwoju; bez obietnicy pełnej zgodności z aplikacją mobilną"
+      ],
+      [
+        "Windows / desktop",
+        "W przygotowaniu, bez deklaracji gotowego wydania"
+      ]
+    ],
+    "timers": "Tryb jednorazowy i czas znikania nie zapobiegają zrzutom ekranu ani kopiom odbiorcy. Nie są obecnie obsługiwane w testowanym trybie MLS.",
+    "callsNote": "Alerty na zablokowanym ekranie wymagają zgód i odpowiednich ustawień baterii. Jeśli połączenie nie zestawi dźwięku, ponów je i zgłoś błąd.",
+    "availabilityLabel": "Dostępność",
+    "store": {
+      "subtitle": "Czat, pliki i rozmowy głosowe",
+      "shortDescription": "Czaty, pliki, wiadomości i połączenia głosowe. Kontrola konta. Beta."
+    }
+  },
+  "en": {
+    "summary": "ghostel.app is a beta messenger with private and group chats, photos, files, voice messages, voice calls and account controls.",
+    "subtitle": "Message contacts, share photos and files, record voice messages and make calls. Manage account protection and your data from your profile.",
+    "featuresTitle": "What you can do with ghostel.app",
+    "featuresNote": "Features of the current beta. Notifications and calls depend on the platform, system permissions and an internet connection.",
+    "features": [
+      [
+        "Chats and contacts",
+        "One-to-one and group chats, username-based invitations and message reactions."
+      ],
+      [
+        "Photos and files",
+        "Share photos and documents as conversation attachments."
+      ],
+      [
+        "Voice messages",
+        "Record and send an audio message directly from a chat."
+      ],
+      [
+        "Voice calls",
+        "Call over the internet, answer or decline calls and view call history."
+      ],
+      [
+        "Notifications",
+        "Message and call alerts; incoming call screens depend on system settings and restrictions."
+      ],
+      [
+        "Account protection",
+        "Enable 2FA, change or reset your password, manage notification devices and set a local PIN lock."
+      ],
+      [
+        "Privacy and profile",
+        "Set an avatar and status, select a language, block users and manage privacy preferences."
+      ],
+      [
+        "Export and account deletion",
+        "Download data or delete your account from your profile. An export is not a backup of private keys."
+      ]
+    ],
+    "securityTitle": "How conversations are protected",
+    "security": [
+      [
+        "On-device encryption",
+        "Message content and attachments are encrypted on the client. Compare contact key fingerprints; a new key needs your explicit approval."
+      ],
+      [
+        "Calls and app lock",
+        "Call signaling is encrypted between clients and audio uses WebRTC DTLS-SRTP. 2FA protects sign-in and the PIN locks local access to the app."
+      ],
+      [
+        "Privacy scope",
+        "The server processes account data, contacts, conversation membership, push tokens and delivery metadata. History and keys are not automatically transferred to a new device."
+      ]
+    ],
+    "securityNote": "This is a beta, with no claim of independent audit or certification. The MLS migration is being tested in staging and is not globally enabled in production.",
+    "availabilityTitle": "Versions and availability",
+    "availabilityNote": "Check the testing program and release information before installing. TestFlight requires an active testing group and Apple approval.",
+    "availability": [
+      [
+        "Android",
+        "Downloadable beta APK"
+      ],
+      [
+        "iPhone / iOS",
+        "TestFlight beta, subject to program availability"
+      ],
+      [
+        "Browser",
+        "In development; full parity with the mobile app is not promised"
+      ],
+      [
+        "Windows / desktop",
+        "In preparation; not presented as a released product"
+      ]
+    ],
+    "timers": "View-once and disappearing modes cannot prevent recipient screenshots or copies. They are not currently supported in the MLS test mode.",
+    "callsNote": "Lock-screen notifications require permissions and suitable battery settings. If a call has no audio, retry and report the issue.",
+    "availabilityLabel": "Availability",
+    "store": {
+      "subtitle": "Chats, files and voice calls",
+      "shortDescription": "Chats, files, voice messages and calls. Account controls. Beta."
+    }
+  },
+  "de": {
+    "summary": "ghostel.app ist ein Beta-Messenger mit privaten Chats und Gruppen, Fotos, Dateien, Sprachnachrichten, Anrufen und Kontoeinstellungen.",
+    "subtitle": "Schreibe Kontakten, teile Fotos und Dateien, sende Sprachnachrichten und telefoniere. Im Profil verwaltest du Kontoschutz und eigene Daten.",
+    "featuresTitle": "Was du mit ghostel.app machen kannst",
+    "featuresNote": "Funktionen der aktuellen Beta. Benachrichtigungen und Anrufe hängen von Plattform, Systemberechtigungen und Internetverbindung ab.",
+    "features": [
+      [
+        "Chats und Kontakte",
+        "Einzel- und Gruppenchats, Einladungen per Benutzername und Nachrichtenreaktionen."
+      ],
+      [
+        "Fotos und Dateien",
+        "Teile Fotos und Dokumente als Anhänge im Chat."
+      ],
+      [
+        "Sprachnachrichten",
+        "Nimm eine Audionachricht direkt im Chat auf und sende sie."
+      ],
+      [
+        "Sprachanrufe",
+        "Telefoniere über das Internet, nimm Anrufe an oder lehne sie ab und sieh den Verlauf."
+      ],
+      [
+        "Benachrichtigungen",
+        "Nachrichten- und Anrufhinweise; der Anrufbildschirm hängt von Systemeinstellungen und Einschränkungen ab."
+      ],
+      [
+        "Kontoschutz",
+        "Aktiviere 2FA, ändere dein Passwort oder setze es zurück, verwalte Benachrichtigungsgeräte und richte eine lokale PIN-Sperre ein."
+      ],
+      [
+        "Datenschutz und Profil",
+        "Lege Avatar, Status und Sprache fest, blockiere Nutzer und verwalte Datenschutzoptionen."
+      ],
+      [
+        "Export und Kontolöschung",
+        "Lade Daten herunter oder lösche das Konto im Profil. Ein Export ist keine Sicherung privater Schlüssel."
+      ]
+    ],
+    "securityTitle": "Wie Unterhaltungen geschützt werden",
+    "security": [
+      [
+        "Verschlüsselung auf dem Gerät",
+        "Nachrichteninhalte und Anhänge werden im Client verschlüsselt. Vergleiche Schlüssel-Fingerabdrücke; neue Schlüssel brauchen deine ausdrückliche Bestätigung."
+      ],
+      [
+        "Anrufe und App-Sperre",
+        "Die Anrufsignalisierung wird zwischen Clients verschlüsselt, Audio nutzt WebRTC DTLS-SRTP. 2FA schützt die Anmeldung; die PIN sperrt den lokalen App-Zugang."
+      ],
+      [
+        "Umfang des Datenschutzes",
+        "Der Server verarbeitet Kontodaten, Kontakte, Gesprächsmitglieder, Push-Tokens und Zustellmetadaten. Verlauf und Schlüssel werden nicht automatisch auf neue Geräte übertragen."
+      ]
+    ],
+    "securityNote": "Dies ist eine Beta ohne behauptete unabhängige Prüfung oder Zertifizierung. Die MLS-Migration wird im Staging getestet und ist in Produktion noch nicht global aktiv.",
+    "availabilityTitle": "Versionen und Verfügbarkeit",
+    "availabilityNote": "Prüfe Testprogramm und Release-Informationen vor der Installation. TestFlight benötigt eine aktive Testgruppe und Apples Freigabe.",
+    "availability": [
+      [
+        "Android",
+        "Beta-APK zum Herunterladen"
+      ],
+      [
+        "iPhone / iOS",
+        "TestFlight-Beta nach Verfügbarkeit des Programms"
+      ],
+      [
+        "Browser",
+        "In Entwicklung; keine zugesicherte Funktionsgleichheit mit der mobilen App"
+      ],
+      [
+        "Windows / Desktop",
+        "In Vorbereitung, noch kein veröffentlichtes Produkt"
+      ]
+    ],
+    "timers": "Einmalansicht und verschwindende Nachrichten verhindern keine Screenshots oder Kopien durch Empfänger. Diese Modi werden im MLS-Testmodus noch nicht unterstützt.",
+    "callsNote": "Sperrbildschirm-Hinweise benötigen Berechtigungen und passende Akkueinstellungen. Falls ein Anruf keinen Ton hat, wiederhole ihn und melde den Fehler.",
+    "availabilityLabel": "Verfügbarkeit",
+    "store": {
+      "subtitle": "Chats, Dateien und Anrufe",
+      "shortDescription": "Chats, Dateien, Sprachnachrichten und Anrufe. Kontokontrolle. Beta."
+    }
+  },
+  "es": {
+    "summary": "ghostel.app es un mensajero beta con chats privados y de grupo, fotos, archivos, mensajes de voz, llamadas y controles de cuenta.",
+    "subtitle": "Escribe a tus contactos, comparte fotos y archivos, graba mensajes de voz y llama. Gestiona la protección de la cuenta y tus datos desde el perfil.",
+    "featuresTitle": "Qué puedes hacer con ghostel.app",
+    "featuresNote": "Funciones de la beta actual. Las notificaciones y llamadas dependen de la plataforma, los permisos del sistema e internet.",
+    "features": [
+      [
+        "Chats y contactos",
+        "Chats individuales y de grupo, invitaciones por nombre de usuario y reacciones a mensajes."
+      ],
+      [
+        "Fotos y archivos",
+        "Comparte fotos y documentos como archivos adjuntos."
+      ],
+      [
+        "Mensajes de voz",
+        "Graba y envía un mensaje de audio desde el chat."
+      ],
+      [
+        "Llamadas de voz",
+        "Llama por internet, acepta o rechaza llamadas y consulta el historial."
+      ],
+      [
+        "Notificaciones",
+        "Alertas de mensajes y llamadas; la pantalla de llamada depende de los ajustes y límites del sistema."
+      ],
+      [
+        "Protección de la cuenta",
+        "Activa 2FA, cambia o restablece tu contraseña, gestiona dispositivos de notificación y configura un PIN local."
+      ],
+      [
+        "Privacidad y perfil",
+        "Configura avatar, estado e idioma, bloquea usuarios y gestiona la privacidad."
+      ],
+      [
+        "Exportación y eliminación",
+        "Descarga datos o elimina la cuenta desde el perfil. La exportación no guarda una copia de las claves privadas."
+      ]
+    ],
+    "securityTitle": "Cómo se protegen las conversaciones",
+    "security": [
+      [
+        "Cifrado en el dispositivo",
+        "El cliente cifra el contenido y los archivos adjuntos. Compara las huellas de claves; una clave nueva necesita tu aprobación explícita."
+      ],
+      [
+        "Llamadas y bloqueo",
+        "La señalización se cifra entre clientes y el audio usa WebRTC DTLS-SRTP. 2FA protege el inicio de sesión y el PIN bloquea el acceso local."
+      ],
+      [
+        "Alcance de la privacidad",
+        "El servidor procesa datos de cuenta, contactos, miembros de conversaciones, tokens push y metadatos de entrega. El historial y las claves no se transfieren automáticamente a otro dispositivo."
+      ]
+    ],
+    "securityNote": "Es una beta, sin afirmaciones de auditoría independiente o certificación. La migración MLS se prueba en staging y aún no está activada globalmente en producción.",
+    "availabilityTitle": "Versiones y disponibilidad",
+    "availabilityNote": "Consulta el programa de pruebas y las versiones antes de instalar. TestFlight requiere un grupo activo y la aprobación de Apple.",
+    "availability": [
+      [
+        "Android",
+        "APK beta descargable"
+      ],
+      [
+        "iPhone / iOS",
+        "Beta TestFlight según disponibilidad del programa"
+      ],
+      [
+        "Navegador",
+        "En desarrollo; no se garantiza la misma funcionalidad que en móvil"
+      ],
+      [
+        "Windows / escritorio",
+        "En preparación; no se presenta como producto publicado"
+      ]
+    ],
+    "timers": "Los modos de una sola visualización y mensajes temporales no impiden capturas ni copias del destinatario. Estos modos aún no se admiten en las pruebas MLS.",
+    "callsNote": "Las alertas en pantalla bloqueada necesitan permisos y ajustes de batería adecuados. Si no hay audio, repite la llamada y comunica el error.",
+    "availabilityLabel": "Disponibilidad",
+    "store": {
+      "subtitle": "Chats, archivos y llamadas",
+      "shortDescription": "Chats, archivos, mensajes de voz y llamadas. Control de cuenta. Beta."
+    }
+  },
+  "fr": {
+    "summary": "ghostel.app est une messagerie bêta avec discussions privées et de groupe, photos, fichiers, messages vocaux, appels et contrôle du compte.",
+    "subtitle": "Écrivez à vos contacts, partagez photos et fichiers, enregistrez des messages vocaux et appelez. Gérez la protection du compte et vos données dans le profil.",
+    "featuresTitle": "Ce que vous pouvez faire avec ghostel.app",
+    "featuresNote": "Fonctions de la bêta actuelle. Les notifications et appels dépendent de la plateforme, des autorisations système et d’internet.",
+    "features": [
+      [
+        "Discussions et contacts",
+        "Discussions individuelles et de groupe, invitations par nom d’utilisateur et réactions aux messages."
+      ],
+      [
+        "Photos et fichiers",
+        "Partagez photos et documents en pièces jointes."
+      ],
+      [
+        "Messages vocaux",
+        "Enregistrez et envoyez un message audio depuis une discussion."
+      ],
+      [
+        "Appels vocaux",
+        "Appelez par internet, acceptez ou refusez des appels et consultez l’historique."
+      ],
+      [
+        "Notifications",
+        "Alertes de messages et d’appels ; l’écran d’appel dépend des réglages et restrictions du système."
+      ],
+      [
+        "Protection du compte",
+        "Activez la 2FA, changez ou réinitialisez votre mot de passe, gérez les appareils de notification et configurez un code PIN local."
+      ],
+      [
+        "Confidentialité et profil",
+        "Choisissez avatar, statut et langue, bloquez des utilisateurs et gérez les préférences de confidentialité."
+      ],
+      [
+        "Export et suppression",
+        "Téléchargez les données ou supprimez le compte dans le profil. L’export ne sauvegarde pas les clés privées."
+      ]
+    ],
+    "securityTitle": "Comment les conversations sont protégées",
+    "security": [
+      [
+        "Chiffrement sur l’appareil",
+        "Le client chiffre le contenu et les pièces jointes. Comparez les empreintes des clés ; une nouvelle clé exige votre accord explicite."
+      ],
+      [
+        "Appels et verrouillage",
+        "La signalisation est chiffrée entre clients et l’audio utilise WebRTC DTLS-SRTP. La 2FA protège la connexion et le PIN verrouille l’accès local."
+      ],
+      [
+        "Portée de la confidentialité",
+        "Le serveur traite les données du compte, contacts, membres des conversations, jetons push et métadonnées de livraison. L’historique et les clés ne sont pas transférés automatiquement vers un nouvel appareil."
+      ]
+    ],
+    "securityNote": "Il s’agit d’une bêta, sans affirmation d’audit indépendant ni de certification. La migration MLS est testée en staging et n’est pas encore activée globalement en production.",
+    "availabilityTitle": "Versions et disponibilité",
+    "availabilityNote": "Consultez le programme de tests et les notes de version avant l’installation. TestFlight nécessite un groupe actif et l’approbation d’Apple.",
+    "availability": [
+      [
+        "Android",
+        "APK bêta à télécharger"
+      ],
+      [
+        "iPhone / iOS",
+        "Bêta TestFlight selon la disponibilité du programme"
+      ],
+      [
+        "Navigateur",
+        "En développement ; la parité avec l’application mobile n’est pas garantie"
+      ],
+      [
+        "Windows / bureau",
+        "En préparation ; pas présenté comme un produit publié"
+      ]
+    ],
+    "timers": "Les modes à vue unique et les messages éphémères n’empêchent pas les captures ni les copies par le destinataire. Ces modes ne sont pas encore pris en charge dans les tests MLS.",
+    "callsNote": "Les alertes sur écran verrouillé nécessitent des autorisations et des réglages de batterie adaptés. Si un appel n’a pas de son, réessayez et signalez le problème.",
+    "availabilityLabel": "Disponibilité",
+    "store": {
+      "subtitle": "Discussions, fichiers, appels",
+      "shortDescription": "Discussions, fichiers, messages vocaux, appels et contrôle du compte. Bêta."
+    }
+  }
+}

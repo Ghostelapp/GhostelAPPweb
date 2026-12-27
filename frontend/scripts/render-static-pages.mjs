@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const origin = 'https://ghostel.app';
 const appSchema = JSON.parse(await readFile(new URL('../src/constants/seo-application.json', import.meta.url), 'utf8'));
+const product = JSON.parse(await readFile(new URL('../src/content/product.json', import.meta.url), 'utf8'));
 const pages = {
   '/': { title: 'ghostel.app | Private encrypted messaging', description: 'Private encrypted conversations, voice calls, push notifications and secure contact management in one app.', heading: 'ghostel.app — conversations under your control', body: 'Message, share attachments and make voice calls in an app designed around privacy. Ghostel offers account protection, message encryption and contact management.', extra: '<h2>Features</h2><ul><li>Private messages and group conversations with encryption on supported devices.</li><li>Voice calls, notifications and contact management.</li><li>Two-factor authentication and account privacy controls.</li></ul><section id="download"><h2>Download and public beta</h2><p>Android is available as a beta APK. Check the testing program for the current iOS TestFlight availability and installation instructions.</p><p><a href="/testers">Open the public testing program</a> · <a href="/updates">Release updates</a></p></section>' },
   '/contact': { title: 'Contact support | ghostel.app', description: 'Contact Ghostel support for account, technical, security or feedback issues.', heading: 'Contact Ghostel support', body: 'Contact support for account, privacy, security or technical questions: support@ghostel.app. Never send passwords, verification codes or private keys.' },
@@ -16,6 +17,9 @@ const pages = {
   '/delete-account': { title: 'Delete account | ghostel.app', description: 'Instructions for deleting your ghostel.app account and related private data.', heading: 'Delete your account', body: 'Find instructions for deleting your Ghostel account and related data. Enable JavaScript for the complete instructions, or contact support@ghostel.app.' },
   '/testers': { title: 'Ghostel public testing program | Android and iOS', description: 'Join Ghostel public testing on Android and iOS and report bugs.', heading: 'Ghostel public testing program', body: 'Test Ghostel on Android or iOS, review installation instructions and submit actionable bug reports through the public testing program. Enable JavaScript for current download links and the report form.' },
 };
+pages['/'].description = product.en.summary;
+pages['/'].body = product.en.subtitle;
+pages['/'].extra = '<h2>Features</h2><ul>' + product.en.features.map(([title, detail]) => `<li>${title}: ${detail}</li>`).join('') + '</ul><h2>Availability</h2><ul>' + product.en.availability.map(([platform, status]) => `<li>${platform}: ${status}</li>`).join('') + '</ul><p>' + product.en.securityNote + '</p><section id="download"><h2>Download and public beta</h2><a href="/testers">Open the testing program</a></section>';
 const privatePage = { title: 'ghostel.app', description: 'Ghostel private area. Enable JavaScript to continue.', heading: 'ghostel.app', body: 'Enable JavaScript to continue to the requested page.' };
 const links = Object.entries(pages).filter(([path]) => path !== '/').map(([path, page]) => `<a href="${path}">${page.heading}</a>`).join('');
 const escape = text => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

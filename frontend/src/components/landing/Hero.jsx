@@ -5,6 +5,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useLatestRelease } from "@/hooks/useLatestRelease";
 import PhoneMockup from "./PhoneMockup";
 import BrandMark from "@/components/BrandMark";
+import product from "@/content/product.json";
 
 export default function Hero() {
   const { lang, t } = useLang();
@@ -14,8 +15,7 @@ export default function Hero() {
         tag: "Prywatna komunikacja na co dzień",
         titleLead: "ghostel.app",
         title: "rozmowy pod Twoją kontrolą",
-        subtitle:
-          "Pisz, wysyłaj załączniki i prowadź rozmowy głosowe w aplikacji projektowanej z myślą o prywatności. ghostel.app łączy szyfrowanie end-to-end, ochronę konta i wygodne powiadomienia na Androidzie.",
+        subtitle: product.pl.subtitle,
         primary: "Web w budowie",
         secondary: "Pobierz na Androida",
         signals: ["E2EE wiadomości", "2FA i blokada PIN", "Szyfrowane połączenia"],
@@ -25,8 +25,7 @@ export default function Hero() {
         tag: "Private Kommunikation für jeden Tag",
         titleLead: "ghostel.app",
         title: "Gespräche unter deiner Kontrolle",
-        subtitle:
-          "Schreibe Nachrichten, teile Anhänge und führe Sprachanrufe in einer App, die auf Datenschutz ausgelegt ist. ghostel.app verbindet Ende-zu-Ende-Verschlüsselung, Kontoschutz und zuverlässige Android-Benachrichtigungen.",
+        subtitle: product.de.subtitle,
         primary: "Webversion in Entwicklung",
         secondary: "Für Android herunterladen",
         signals: ["E2EE-Nachrichten", "2FA und PIN-Sperre", "Verschlüsselte Anrufe"],
@@ -35,8 +34,7 @@ export default function Hero() {
         tag: "Private communication for everyday use",
         titleLead: "ghostel.app",
         title: "conversations under your control",
-        subtitle:
-          "Message, share attachments and make voice calls in an app designed around privacy. ghostel.app combines end-to-end encryption, account protection and reliable Android notifications.",
+        subtitle: product.en.subtitle,
         primary: "Web in development",
         secondary: "Download for Android",
         signals: ["Message E2EE", "2FA and PIN lock", "Encrypted calls"],
@@ -55,6 +53,8 @@ export default function Hero() {
         : ["Messages E2EE", "2FA et verrouillage par PIN", "Appels chiffrés"],
     };
   }
+
+  copy.subtitle = (product[lang] || product.en).subtitle;
 
   return (
     <section

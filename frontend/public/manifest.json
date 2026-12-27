@@ -1,7 +1,7 @@
 {
   "short_name": "Ghostel",
   "name": "ghostel.app",
-  "description": "Private messaging, voice calls and secure contact management.",
+  "description": "ghostel.app is a beta messenger with private and group chats, photos, files, voice messages, voice calls and account controls.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",

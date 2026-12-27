@@ -27,7 +27,7 @@ function setCanonical(url) {
 
 export default function Seo({
   title = "ghostel.app | Private encrypted messaging",
-  description = "Private encrypted conversations, voice calls, push notifications, and secure contact management in one app.",
+  description = "ghostel.app is a beta messenger with private and group chats, photos, files, voice messages, voice calls and account controls.",
   path = "/",
   robots = "index, follow",
 }) {
