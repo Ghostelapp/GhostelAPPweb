@@ -53,7 +53,7 @@
         "Serwer przetwarza dane konta, kontakty, skład rozmów, tokeny push i metadane dostarczania. Historia i klucze nie są automatycznie przenoszone na nowe urządzenie."
       ]
     ],
-    "securityNote": "To wersja beta, bez deklaracji niezależnego audytu lub certyfikacji. Migracja MLS jest testowana na stagingu i nie została jeszcze włączona globalnie w produkcji.",
+    "securityNote": "To wersja beta, bez deklaracji niezależnego audytu lub certyfikacji. Wiadomości MLS wymagają aktualnych zgodnych aplikacji i porównania odcisków kluczy urządzeń. Dawna historia pozostaje oddzielnym archiwum tylko do odczytu; zmiana składu urządzeń wymaga nowej rozmowy MLS.",
     "availabilityTitle": "Wersje i dostępność",
     "availabilityNote": "Przed instalacją sprawdź program testów i informacje o wydaniu. TestFlight wymaga aktywnej grupy testowej i zatwierdzenia przez Apple.",
     "availability": [
@@ -74,7 +74,7 @@
         "W przygotowaniu, bez deklaracji gotowego wydania"
       ]
     ],
-    "timers": "Tryb jednorazowy i czas znikania nie zapobiegają zrzutom ekranu ani kopiom odbiorcy. Nie są obecnie obsługiwane w testowanym trybie MLS.",
+    "timers": "Tryb jednorazowy i czas znikania nie zapobiegają zrzutom ekranu ani kopiom odbiorcy. Nie są obecnie obsługiwane w rozmowach MLS.",
     "callsNote": "Alerty na zablokowanym ekranie wymagają zgód i odpowiednich ustawień baterii. Jeśli połączenie nie zestawi dźwięku, ponów je i zgłoś błąd.",
     "availabilityLabel": "Dostępność",
     "store": {
@@ -136,7 +136,7 @@
         "The server processes account data, contacts, conversation membership, push tokens and delivery metadata. History and keys are not automatically transferred to a new device."
       ]
     ],
-    "securityNote": "This is a beta, with no claim of independent audit or certification. The MLS migration is being tested in staging and is not globally enabled in production.",
+    "securityNote": "This is a beta, with no claim of independent audit or certification. MLS messages require current compatible apps and comparison of device key fingerprints. Older history remains a separate read-only archive; changing the device roster requires a new MLS conversation.",
     "availabilityTitle": "Versions and availability",
     "availabilityNote": "Check the testing program and release information before installing. TestFlight requires an active testing group and Apple approval.",
     "availability": [
@@ -157,7 +157,7 @@
         "In preparation; not presented as a released product"
       ]
     ],
-    "timers": "View-once and disappearing modes cannot prevent recipient screenshots or copies. They are not currently supported in the MLS test mode.",
+    "timers": "View-once and disappearing modes cannot prevent recipient screenshots or copies. They are not currently supported in MLS conversations.",
     "callsNote": "Lock-screen notifications require permissions and suitable battery settings. If a call has no audio, retry and report the issue.",
     "availabilityLabel": "Availability",
     "store": {
@@ -219,7 +219,7 @@
         "Der Server verarbeitet Kontodaten, Kontakte, Gesprächsmitglieder, Push-Tokens und Zustellmetadaten. Verlauf und Schlüssel werden nicht automatisch auf neue Geräte übertragen."
       ]
     ],
-    "securityNote": "Dies ist eine Beta ohne behauptete unabhängige Prüfung oder Zertifizierung. Die MLS-Migration wird im Staging getestet und ist in Produktion noch nicht global aktiv.",
+    "securityNote": "Dies ist eine Beta ohne behauptete unabhängige Prüfung oder Zertifizierung. MLS-Nachrichten erfordern aktuelle kompatible Apps und den Vergleich der Geräte-Schlüsselfingerabdrücke. Der bisherige Verlauf bleibt ein separates schreibgeschütztes Archiv; Änderungen an der Geräteliste erfordern eine neue MLS-Unterhaltung.",
     "availabilityTitle": "Versionen und Verfügbarkeit",
     "availabilityNote": "Prüfe Testprogramm und Release-Informationen vor der Installation. TestFlight benötigt eine aktive Testgruppe und Apples Freigabe.",
     "availability": [
@@ -240,7 +240,7 @@
         "In Vorbereitung, noch kein veröffentlichtes Produkt"
       ]
     ],
-    "timers": "Einmalansicht und verschwindende Nachrichten verhindern keine Screenshots oder Kopien durch Empfänger. Diese Modi werden im MLS-Testmodus noch nicht unterstützt.",
+    "timers": "Einmalansicht und verschwindende Nachrichten verhindern keine Screenshots oder Kopien durch Empfänger. Diese Modi werden in MLS-Unterhaltungen noch nicht unterstützt.",
     "callsNote": "Sperrbildschirm-Hinweise benötigen Berechtigungen und passende Akkueinstellungen. Falls ein Anruf keinen Ton hat, wiederhole ihn und melde den Fehler.",
     "availabilityLabel": "Verfügbarkeit",
     "store": {
@@ -302,7 +302,7 @@
         "El servidor procesa datos de cuenta, contactos, miembros de conversaciones, tokens push y metadatos de entrega. El historial y las claves no se transfieren automáticamente a otro dispositivo."
       ]
     ],
-    "securityNote": "Es una beta, sin afirmaciones de auditoría independiente o certificación. La migración MLS se prueba en staging y aún no está activada globalmente en producción.",
+    "securityNote": "Es una beta, sin afirmaciones de auditoría independiente o certificación. Los mensajes MLS requieren aplicaciones actuales compatibles y comparar las huellas de las claves de los dispositivos. El historial anterior queda como archivo separado de solo lectura; cambiar los dispositivos requiere una nueva conversación MLS.",
     "availabilityTitle": "Versiones y disponibilidad",
     "availabilityNote": "Consulta el programa de pruebas y las versiones antes de instalar. TestFlight requiere un grupo activo y la aprobación de Apple.",
     "availability": [
@@ -323,7 +323,7 @@
         "En preparación; no se presenta como producto publicado"
       ]
     ],
-    "timers": "Los modos de una sola visualización y mensajes temporales no impiden capturas ni copias del destinatario. Estos modos aún no se admiten en las pruebas MLS.",
+    "timers": "Los modos de una sola visualización y mensajes temporales no impiden capturas ni copias del destinatario. Estos modos aún no se admiten en las conversaciones MLS.",
     "callsNote": "Las alertas en pantalla bloqueada necesitan permisos y ajustes de batería adecuados. Si no hay audio, repite la llamada y comunica el error.",
     "availabilityLabel": "Disponibilidad",
     "store": {
@@ -385,7 +385,7 @@
         "Le serveur traite les données du compte, contacts, membres des conversations, jetons push et métadonnées de livraison. L’historique et les clés ne sont pas transférés automatiquement vers un nouvel appareil."
       ]
     ],
-    "securityNote": "Il s’agit d’une bêta, sans affirmation d’audit indépendant ni de certification. La migration MLS est testée en staging et n’est pas encore activée globalement en production.",
+    "securityNote": "Il s’agit d’une bêta, sans affirmation d’audit indépendant ni de certification. Les messages MLS nécessitent des applications récentes compatibles et la comparaison des empreintes des clés des appareils. L’ancien historique reste une archive séparée en lecture seule ; modifier les appareils nécessite une nouvelle conversation MLS.",
     "availabilityTitle": "Versions et disponibilité",
     "availabilityNote": "Consultez le programme de tests et les notes de version avant l’installation. TestFlight nécessite un groupe actif et l’approbation d’Apple.",
     "availability": [
@@ -406,7 +406,7 @@
         "En préparation ; pas présenté comme un produit publié"
       ]
     ],
-    "timers": "Les modes à vue unique et les messages éphémères n’empêchent pas les captures ni les copies par le destinataire. Ces modes ne sont pas encore pris en charge dans les tests MLS.",
+    "timers": "Les modes à vue unique et les messages éphémères n’empêchent pas les captures ni les copies par le destinataire. Ces modes ne sont pas encore pris en charge dans les conversations MLS.",
     "callsNote": "Les alertes sur écran verrouillé nécessitent des autorisations et des réglages de batterie adaptés. Si un appel n’a pas de son, réessayez et signalez le problème.",
     "availabilityLabel": "Disponibilité",
     "store": {
