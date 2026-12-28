@@ -27,7 +27,15 @@ of claiming the server knows nothing. App login captions are being changed from
 
 Store drafts are in `docs/product/store-listings/{pl,en,de,es,fr}.json`.
 Their subtitle/short-description/full-description/promotional limits are checked.
-They require an authenticated store session before external editing. The available
-App Store Connect API key returned HTTP 401; no store publication is claimed.
-No store release, binary review submission, key rotation or account change is
-part of updating these text drafts.
+The descriptions have now been saved using existing credentials associated with
+Ghostel. Apple: 15 metadata updates (app information, version 1.4.16 draft and
+TestFlight, five languages), each verified by readback. The version remains
+`PREPARE_FOR_SUBMISSION`; no binary or release was submitted to App Review.
+Google Play: all five listings were committed and verified by a second readback.
+Google requires automatic review of these text changes; public visibility depends
+on completion of that review. Release tracks were compared before/after and are
+unchanged. No APK/AAB was uploaded. No new credentials or permissions were created.
+
+The website changes are deployed from revision
+`d41f66ec5ffb9dcac0f055b084ded2d7641819e0`. Safe store receipts are retained in
+`/Users/patrykslonecki/ghostel-production-compat-20261227/artifacts/production-20261227`.
