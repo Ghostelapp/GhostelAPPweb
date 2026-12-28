@@ -2,10 +2,10 @@
 // verified APK can go live before GitHub finishes publishing its release asset.
 export const GHOSTEL_APK_URL =
   process.env.REACT_APP_GHOSTEL_APK_URL ||
-  "https://api.ghostel.app/downloads/Ghostel-Android-1.4.57-beta.65.apk";
+  "https://api.ghostel.app/downloads/Ghostel-Android-1.4.58-beta.66.apk";
 
-export const GHOSTEL_ANDROID_VERSION = "1.4.57";
-export const GHOSTEL_ANDROID_BUILD = "65";
+export const GHOSTEL_ANDROID_VERSION = "1.4.58";
+export const GHOSTEL_ANDROID_BUILD = "66";
 
 export const GHOSTEL_WEB_APP_URL =
   process.env.REACT_APP_GHOSTEL_WEB_APP_URL || "https://app.ghostel.app";
